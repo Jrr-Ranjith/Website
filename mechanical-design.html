@@ -7,6 +7,11 @@
     <title>JRR Enterprises | Mechanical Design & Engineering Services</title>
     <meta name="description"
         content="JRR Enterprises provides professional mechanical design, CAD modeling, machine development, and industrial engineering support services based in Tamil Nadu, India.">
+    <meta property="og:title" content="JRR Enterprises | Mechanical Design &amp; Engineering Services">
+    <meta property="og:description" content="Mechanical design, CAD modeling, machine development and a free condenser coil calculator.">
+    <meta property="og:image" content="https://jrrenterprises.in/assets/jrr-logo.png">
+    <meta property="og:url" content="https://jrrenterprises.in/mechanical-design.html">
+    <link rel="icon" href="assets/jrr-logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -16,6 +21,9 @@
         :root {
             --navy: #0b1a33;
             --navy-light: #122040;
+            /* These two never change with the theme */
+            --on-dark: #ffffff;
+            --deep: #0b1a33;
             --gold: #e8a020;
             --gold-light: #f0b83a;
             --white: #ffffff;
@@ -129,7 +137,7 @@
 
         .btn-primary {
             background: var(--gold);
-            color: var(--navy)
+            color: var(--deep)
         }
 
         .btn-primary:hover {
@@ -140,7 +148,7 @@
 
         .btn-outline {
             border: 2px solid rgba(255, 255, 255, .7);
-            color: var(--white)
+            color: var(--on-dark)
         }
 
         .btn-outline:hover {
@@ -212,7 +220,7 @@
             font-family: 'Poppins', sans-serif;
             font-weight: 700;
             font-size: 1.15rem;
-            color: var(--white);
+            color: var(--on-dark);
             line-height: 1.1
         }
 
@@ -257,7 +265,7 @@
         }
 
         nav a:hover {
-            color: var(--white);
+            color: var(--on-dark);
             transform: translateY(-1px)
         }
 
@@ -272,7 +280,7 @@
 
         .nav-cta {
             background: linear-gradient(135deg, var(--gold), var(--gold-light)) !important;
-            color: var(--navy) !important;
+            color: var(--deep) !important;
             padding: .5rem 1.3rem !important;
             border-radius: 50px !important;
             font-weight: 700 !important;
@@ -303,7 +311,7 @@
             display: block;
             width: 24px;
             height: 2px;
-            background: var(--white);
+            background: var(--on-dark);
             border-radius: 2px;
             transition: var(--transition)
         }
@@ -327,7 +335,7 @@
             right: -100%;
             width: min(320px, 90vw);
             height: 100%;
-            background: var(--navy);
+            background: var(--deep);
             z-index: 950;
             padding: 5rem 2rem 2rem;
             transition: right .35s cubic-bezier(.4, 0, .2, 1);
@@ -359,7 +367,7 @@
 
         #mobile-nav .mob-cta {
             background: var(--gold);
-            color: var(--navy);
+            color: var(--deep);
             text-align: center;
             margin-top: 1rem;
             border-bottom: none;
@@ -449,7 +457,7 @@
         .hero-content h1 {
             font-size: clamp(2.2rem, 6vw, 4rem);
             font-weight: 800;
-            color: var(--white);
+            color: var(--on-dark);
             margin-bottom: 1.25rem;
             line-height: 1.15
         }
@@ -480,7 +488,7 @@
         }
 
         .hero-stat span {
-            display: block;
+            display: inline-block;
             font-size: clamp(1.5rem, 4vw, 2.2rem);
             font-weight: 800;
             color: var(--gold);
@@ -790,7 +798,7 @@
         }
 
         .project-overlay span {
-            color: var(--white);
+            color: var(--on-dark);
             font-weight: 600;
             font-family: 'Poppins', sans-serif;
             font-size: .95rem;
@@ -819,10 +827,10 @@
         }
 
         .contact-info {
-            background: var(--navy);
+            background: var(--deep);
             border-radius: var(--radius-lg);
             padding: 2.5rem;
-            color: var(--white)
+            color: var(--on-dark)
         }
 
         .contact-info h3 {
@@ -923,7 +931,7 @@
         .contact-social a:hover {
             background: var(--gold);
             border-color: var(--gold);
-            color: var(--navy)
+            color: var(--deep)
         }
 
         /* Contact Form */
@@ -1031,8 +1039,8 @@
         .submit-btn {
             width: 100%;
             padding: 1rem;
-            background: linear-gradient(135deg, var(--navy), var(--navy-light));
-            color: var(--white);
+            background: linear-gradient(135deg, var(--deep), var(--navy-light));
+            color: var(--on-dark);
             border-radius: 50px;
             font-size: 1rem;
             font-weight: 600;
@@ -1049,7 +1057,7 @@
 
         .submit-btn:hover:not(:disabled) {
             background: linear-gradient(135deg, var(--gold), var(--gold-light));
-            color: var(--navy);
+            color: var(--deep);
             transform: translateY(-2px);
             box-shadow: 0 8px 24px rgba(232, 160, 32, .4)
         }
@@ -1138,7 +1146,7 @@
             width: 60px;
             height: 60px;
             background: #25D366;
-            color: var(--white);
+            color: var(--on-dark);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -1238,7 +1246,7 @@
             font-family: 'Poppins', sans-serif;
             font-size: 1.4rem;
             font-weight: 700;
-            color: var(--white);
+            color: var(--on-dark);
             margin-bottom: .25rem
         }
 
@@ -1269,7 +1277,7 @@
 
         #modal-close:hover {
             background: var(--gold);
-            color: var(--navy)
+            color: var(--deep)
         }
 
         /* Modal form overrides (dark glassmorphism context) */
@@ -1278,7 +1286,7 @@
         #quote-form .form-group textarea {
             background: rgba(255, 255, 255, .07);
             border-color: rgba(255, 255, 255, .18);
-            color: var(--white)
+            color: var(--on-dark)
         }
 
         #quote-form .form-group input:focus,
@@ -1309,8 +1317,8 @@
         }
 
         #quote-form select option {
-            background: var(--navy);
-            color: var(--white)
+            background: var(--deep);
+            color: var(--on-dark)
         }
 
         #quote-form .field-error {
@@ -1343,7 +1351,7 @@
 
         /* ─── FOOTER ─── */
         footer {
-            background: var(--navy);
+            background: var(--deep);
             color: rgba(255, 255, 255, .75);
             padding: 3rem 0 1.5rem
         }
@@ -1367,7 +1375,7 @@
         }
 
         .footer-col h4 {
-            color: var(--white);
+            color: var(--on-dark);
             font-family: 'Poppins', sans-serif;
             font-weight: 600;
             margin-bottom: 1rem;
@@ -1410,7 +1418,7 @@
         .footer-social a:hover {
             background: var(--gold);
             border-color: var(--gold);
-            color: var(--navy)
+            color: var(--deep)
         }
 
         .footer-bottom {
@@ -1742,6 +1750,48 @@
         }
         .theme-toggle:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
         :root[data-theme="dark"] .theme-toggle { color: #fff; background: rgba(255,255,255,0.15); }
+        /* ─── COIL CALCULATOR ─── */
+        #calculator {
+            background: linear-gradient(160deg, #0f2a55, var(--deep) 75%);
+            color: var(--on-dark);
+            padding: 5rem 0
+        }
+        section[id], #ct-frame { scroll-margin-top: 78px }
+        #hero .container { width: 100% }
+        nav a, .nav-cta, .logo-text, .logo-text span { white-space: nowrap }
+        @media(min-width:1181px) { nav a { padding: .5rem .7rem } }
+        .theme-toggle { margin: 0; flex: none }
+        .ct-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 3.5rem; align-items: center }
+        #calculator h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); margin-bottom: 1rem }
+        #calculator p { color: rgba(255, 255, 255, .85); max-width: 34rem }
+        #calculator ul { margin: 1.25rem 0 1.75rem; display: grid; gap: .5rem }
+        #calculator li { padding-left: 1.6rem; position: relative; color: rgba(255, 255, 255, .92) }
+        #calculator li::before { content: '✓'; position: absolute; left: 0; color: var(--gold); font-weight: 700 }
+        .ct-btns { display: flex; flex-wrap: wrap; gap: 1rem }
+        #calculator .ct-note { font-size: .85rem; margin-top: 1.25rem; color: rgba(255, 255, 255, .7) }
+        .ct-pic svg { width: 100%; height: auto; display: block }
+        .ct-ref { stroke-width: 5; stroke-dasharray: 8 6; animation: ct-flow .5s linear infinite }
+        .ct-air { fill: none; stroke: #7fc4f7; stroke-width: 3; stroke-dasharray: 14 16; animation: ct-air .9s linear infinite }
+        @keyframes ct-flow { to { stroke-dashoffset: -14 } }
+        @keyframes ct-air { to { stroke-dashoffset: -30 } }
+        .ct-key { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin-top: 1rem; font-size: .9rem; justify-content: center }
+        .ct-key span::before { content: ''; display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--k); margin-right: .5rem }
+        #ct-frame { margin-top: 3rem }
+        #ct-frame iframe { width: 100%; height: 900px; border: 0; border-radius: var(--radius); background: #fff; display: block }
+        .ct-link { color: var(--navy); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; font-weight: 600 }
+        .btn:focus-visible, nav a:focus-visible, .ct-link:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 3px }
+        @media(max-width:900px) { .ct-grid { grid-template-columns: 1fr; gap: 2.5rem } }
+        @media(max-width:1180px) { nav { display: none } #hamburger { display: flex; flex: none } .theme-toggle { margin-left: auto } }
+
+        /* ─── DARK THEME: keep text and buttons readable ─── */
+        :root[data-theme="dark"] .contact-info { background: #122040; border: 1px solid var(--gray-200) }
+        :root[data-theme="dark"] .submit-btn { background: var(--gold); color: var(--deep) }
+        :root[data-theme="dark"] footer { border-top: 1px solid var(--gray-200) }
+        @media(prefers-reduced-motion:reduce) {
+            html { scroll-behavior: auto }
+            *, *::before, *::after { animation: none !important; transition: none !important }
+            .reveal { opacity: 1; transform: none }
+        }
     </style>
 </head>
 
@@ -1759,6 +1809,7 @@
                 <a href="index.html" class="portal-back" style="border: 1px solid rgba(255,255,255,0.2); margin-right:1rem;">← Portal Gateway</a>
                 <a href="#hero">Home</a>
                 <a href="#about">About</a>
+                <a href="#calculator">Calculator</a>
                 <a href="#services">Services</a>
                 <a href="#projects">Projects</a>
                 <a href="#contact">Contact</a>
@@ -1780,6 +1831,7 @@
         <a href="index.html" class="mob-link">← Portal Gateway</a>
         <a href="#hero" class="mob-link">Home</a>
         <a href="#about" class="mob-link">About</a>
+        <a href="#calculator" class="mob-link">Calculator</a>
         <a href="#services" class="mob-link">Services</a>
         <a href="#projects" class="mob-link">Projects</a>
         <a href="#contact" class="mob-link">Contact</a>
@@ -1852,7 +1904,7 @@
                     <div class="service-icon">🔧</div>
                     <h3>Engineering Support</h3>
                     <ul>
-                        <li>Design Calculations</li>
+                        <li><span>Design Calculations: <a class="ct-link" href="#calculator">try our coil calculator</a></span></li>
                         <li>Material Selection</li>
                         <li>Fixture &amp; Jig Design</li>
                         <li>Reverse Engineering</li>
@@ -1872,6 +1924,32 @@
                     </ul>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- ENGINEERING TOOL: COIL CALCULATOR -->
+    <section id="calculator">
+        <div class="container">
+            <div class="ct-grid">
+                <div class="reveal">
+                    <h2>Condenser Coil Calculator</h2>
+                    <p>Size an air-cooled condenser coil in your browser. Enter the tubes, fins, airflow and refrigerant, and compare two designs side by side.</p>
+                    <ul>
+                        <li>Capacity in kW, checked against your heat load</li>
+                        <li>Refrigerant flow, pressure drop and air temperature</li>
+                        <li>R404A, R507A, R134a, R410A, R22, R32 and R290</li>
+                    </ul>
+                    <div class="ct-btns">
+                        <button class="btn btn-primary" id="ct-open" aria-expanded="false" aria-controls="ct-frame">Use the calculator</button>
+                        <a class="btn btn-outline" href="coil-calculator.html">Open full screen</a>
+                    </div>
+                    <p class="ct-note">Results are estimates for comparing coils, not a certified rating.</p>
+                </div>
+                <div class="ct-pic reveal"><svg viewBox="0 0 652 168" role="img" aria-label="Moving picture of refrigerant flowing through a two-row condenser coil while air passes up through it"><path class="ct-air" style="animation-delay:-0.00s" d="M54 158V18"/><path d="M49 18l5-8l5 8" fill="none" stroke="#f0b83a" stroke-width="2.5"/><path class="ct-air" style="animation-delay:-0.37s" d="M122 158V18"/><path d="M117 18l5-8l5 8" fill="none" stroke="#f0b83a" stroke-width="2.5"/><path class="ct-air" style="animation-delay:-0.74s" d="M190 158V18"/><path d="M185 18l5-8l5 8" fill="none" stroke="#f0b83a" stroke-width="2.5"/><path class="ct-air" style="animation-delay:-0.11s" d="M258 158V18"/><path d="M253 18l5-8l5 8" fill="none" stroke="#f0b83a" stroke-width="2.5"/><path class="ct-air" style="animation-delay:-0.48s" d="M326 158V18"/><path d="M321 18l5-8l5 8" fill="none" stroke="#f0b83a" stroke-width="2.5"/><path class="ct-air" style="animation-delay:-0.85s" d="M394 158V18"/><path d="M389 18l5-8l5 8" fill="none" stroke="#f0b83a" stroke-width="2.5"/><path class="ct-air" style="animation-delay:-0.22s" d="M462 158V18"/><path d="M457 18l5-8l5 8" fill="none" stroke="#f0b83a" stroke-width="2.5"/><path class="ct-air" style="animation-delay:-0.59s" d="M530 158V18"/><path d="M525 18l5-8l5 8" fill="none" stroke="#f0b83a" stroke-width="2.5"/><path class="ct-air" style="animation-delay:-0.96s" d="M598 158V18"/><path d="M593 18l5-8l5 8" fill="none" stroke="#f0b83a" stroke-width="2.5"/><path class="ct-ref" d="M37 60L71 60" stroke="#e0342b"/><path class="ct-ref" d="M71 60L105 60" stroke="#e0342b"/><path class="ct-ref" d="M105 60L139 60" stroke="#e0342b"/><path class="ct-ref" d="M139 60L173 60" stroke="#f59a1b"/><path class="ct-ref" d="M173 60L207 60" stroke="#f59a1b"/><path class="ct-ref" d="M207 60L241 60" stroke="#f59a1b"/><path class="ct-ref" d="M241 60L275 60" stroke="#f59a1b"/><path class="ct-ref" d="M275 60L309 60" stroke="#f59a1b"/><path class="ct-ref" d="M309 60L309 104" stroke="#f59a1b"/><path class="ct-ref" d="M309 104L275 104" stroke="#f59a1b"/><path class="ct-ref" d="M275 104L241 104" stroke="#f59a1b"/><path class="ct-ref" d="M241 104L207 104" stroke="#f59a1b"/><path class="ct-ref" d="M207 104L173 104" stroke="#f59a1b"/><path class="ct-ref" d="M173 104L139 104" stroke="#f59a1b"/><path class="ct-ref" d="M139 104L105 104" stroke="#f59a1b"/><path class="ct-ref" d="M105 104L71 104" stroke="#1f86f0"/><path class="ct-ref" d="M71 104L37 104" stroke="#1f86f0"/><path class="ct-ref" d="M615 60L581 60" stroke="#e0342b"/><path class="ct-ref" d="M581 60L547 60" stroke="#e0342b"/><path class="ct-ref" d="M547 60L513 60" stroke="#e0342b"/><path class="ct-ref" d="M513 60L479 60" stroke="#f59a1b"/><path class="ct-ref" d="M479 60L445 60" stroke="#f59a1b"/><path class="ct-ref" d="M445 60L411 60" stroke="#f59a1b"/><path class="ct-ref" d="M411 60L377 60" stroke="#f59a1b"/><path class="ct-ref" d="M377 60L343 60" stroke="#f59a1b"/><path class="ct-ref" d="M343 60L343 104" stroke="#f59a1b"/><path class="ct-ref" d="M343 104L377 104" stroke="#f59a1b"/><path class="ct-ref" d="M377 104L411 104" stroke="#f59a1b"/><path class="ct-ref" d="M411 104L445 104" stroke="#f59a1b"/><path class="ct-ref" d="M445 104L479 104" stroke="#f59a1b"/><path class="ct-ref" d="M479 104L513 104" stroke="#f59a1b"/><path class="ct-ref" d="M513 104L547 104" stroke="#f59a1b"/><path class="ct-ref" d="M547 104L581 104" stroke="#1f86f0"/><path class="ct-ref" d="M581 104L615 104" stroke="#1f86f0"/><circle cx="37" cy="60" r="13" fill="#e0342b" stroke="#fff" stroke-width="2.5"/><circle cx="71" cy="60" r="10" fill="#e0342b"/><circle cx="105" cy="60" r="10" fill="#e0342b"/><circle cx="139" cy="60" r="10" fill="#e0342b"/><circle cx="173" cy="60" r="10" fill="#f59a1b"/><circle cx="207" cy="60" r="10" fill="#f59a1b"/><circle cx="241" cy="60" r="10" fill="#f59a1b"/><circle cx="275" cy="60" r="10" fill="#f59a1b"/><circle cx="309" cy="60" r="10" fill="#f59a1b"/><circle cx="309" cy="104" r="10" fill="#f59a1b"/><circle cx="275" cy="104" r="10" fill="#f59a1b"/><circle cx="241" cy="104" r="10" fill="#f59a1b"/><circle cx="207" cy="104" r="10" fill="#f59a1b"/><circle cx="173" cy="104" r="10" fill="#f59a1b"/><circle cx="139" cy="104" r="10" fill="#f59a1b"/><circle cx="105" cy="104" r="10" fill="#f59a1b"/><circle cx="71" cy="104" r="10" fill="#1f86f0"/><circle cx="37" cy="104" r="13" fill="#1f86f0" stroke="#fff" stroke-width="2.5"/><circle cx="615" cy="60" r="13" fill="#e0342b" stroke="#fff" stroke-width="2.5"/><circle cx="581" cy="60" r="10" fill="#e0342b"/><circle cx="547" cy="60" r="10" fill="#e0342b"/><circle cx="513" cy="60" r="10" fill="#e0342b"/><circle cx="479" cy="60" r="10" fill="#f59a1b"/><circle cx="445" cy="60" r="10" fill="#f59a1b"/><circle cx="411" cy="60" r="10" fill="#f59a1b"/><circle cx="377" cy="60" r="10" fill="#f59a1b"/><circle cx="343" cy="60" r="10" fill="#f59a1b"/><circle cx="343" cy="104" r="10" fill="#f59a1b"/><circle cx="377" cy="104" r="10" fill="#f59a1b"/><circle cx="411" cy="104" r="10" fill="#f59a1b"/><circle cx="445" cy="104" r="10" fill="#f59a1b"/><circle cx="479" cy="104" r="10" fill="#f59a1b"/><circle cx="513" cy="104" r="10" fill="#f59a1b"/><circle cx="547" cy="104" r="10" fill="#f59a1b"/><circle cx="581" cy="104" r="10" fill="#1f86f0"/><circle cx="615" cy="104" r="13" fill="#1f86f0" stroke="#fff" stroke-width="2.5"/></svg>
+                    <div class="ct-key"><span style="--k:#e0342b">Hot gas</span><span style="--k:#f59a1b">Condensing</span><span style="--k:#1f86f0">Liquid</span></div>
+                </div>
+            </div>
+            <div id="ct-frame" hidden></div>
         </div>
     </section>
 
@@ -1937,8 +2015,8 @@
             </div>
             <div class="projects-grid">
                 <div class="project-item reveal">
-                    <img src="projects/project-1.png" alt="Pressure Vessel in Structural Frame" loading="lazy">
-                    <div class="project-overlay"><span>Structural Frame & Vessel Design</span></div>
+                    <img src="projects/project-1.png" alt="Table tennis table on a wheeled frame" loading="lazy">
+                    <div class="project-overlay"><span>Table Tennis Table Design</span></div>
                 </div>
                 <div class="project-item reveal">
                     <img src="projects/project-2.jpeg" alt="Industrial Material Handling Trolley" loading="lazy">
@@ -1949,12 +2027,12 @@
                     <div class="project-overlay"><span>Sheet Metal Enclosure Design</span></div>
                 </div>
                 <div class="project-item reveal">
-                    <img src="projects/project-4.jpeg" alt="Machinery Design" loading="lazy">
-                    <div class="project-overlay"><span>Machine Design</span></div>
+                    <img src="projects/project-4.jpeg" alt="Outdoor fitness rig with bars and boards" loading="lazy">
+                    <div class="project-overlay"><span>Fitness Equipment Structure</span></div>
                 </div>
                 <div class="project-item reveal">
-                    <img src="projects/project-5.png" alt="Fitness Equipment Rig Structure" loading="lazy">
-                    <div class="project-overlay"><span>Fitness Equipment Structure</span></div>
+                    <img src="projects/project-5.png" alt="Horizontal vessel in a structural frame" loading="lazy">
+                    <div class="project-overlay"><span>Structural Frame &amp; Vessel Design</span></div>
                 </div>
             </div>
         </div>
@@ -2152,6 +2230,7 @@
                         <li><a href="#hero">Home</a></li>
                         <li><a href="#about">About Us</a></li>
                         <li><a href="#services">Services</a></li>
+                        <li><a href="#calculator">Coil Calculator</a></li>
                         <li><a href="#projects">Projects</a></li>
                         <li><a href="#contact">Contact</a></li>
                     </ul>
@@ -2410,7 +2489,7 @@
         // ── STICKY HEADER + ACTIVE NAV ──
         const header = document.getElementById('header');
         const navLinks = document.querySelectorAll('nav a:not(.nav-cta)');
-        const sections = ['hero', 'services', 'about', 'projects', 'contact'];
+        const sections = ['hero', 'services', 'calculator', 'about', 'projects', 'contact'];
 
         window.addEventListener('scroll', () => {
             header.classList.toggle('scrolled', window.scrollY > 60);
@@ -2645,6 +2724,51 @@
             e.preventDefault();
             handleFormSubmit(this, 'qsubmit-btn', 'qbtn-spinner', 'qbtn-text', 'qsuccess-msg', 'q');
         });
+        // ── COIL CALCULATOR ──
+        // Loads coil-calculator.html inside this page only when someone asks for it.
+        (function () {
+            const openBtn = document.getElementById('ct-open');
+            const box = document.getElementById('ct-frame');
+            let frame = null;
+            function dress() {
+                try {
+                    const doc = frame.contentDocument;
+                    doc.documentElement.style.colorScheme = root.hasAttribute('data-theme') ? 'dark' : 'light';
+                } catch (e) { /* page opened from disk: the frame keeps its own colours */ }
+            }
+            function fit() {
+                try {
+                    const h = Math.ceil(frame.contentDocument.body.getBoundingClientRect().height);
+                    if (h > 300 && Math.abs(h - frame.clientHeight) > 2) frame.style.height = h + 'px';
+                } catch (e) { frame.style.height = '900px'; }
+            }
+            openBtn.addEventListener('click', () => {
+                const show = box.hidden;
+                box.hidden = !show;
+                openBtn.setAttribute('aria-expanded', String(show));
+                openBtn.textContent = show ? 'Close the calculator' : 'Use the calculator';
+                if (!show) return;
+                if (!frame) {
+                    frame = document.createElement('iframe');
+                    frame.title = 'Condenser coil calculator';
+                    frame.src = 'coil-calculator.html';
+                    frame.addEventListener('load', () => {
+                        dress();
+                        try {
+                            // no inner scrolling: the frame grows to fit the calculator
+                            const css = frame.contentDocument.createElement('style');
+                            css.textContent = 'aside{position:static!important;max-height:none!important}';
+                            frame.contentDocument.head.appendChild(css);
+                            new ResizeObserver(fit).observe(frame.contentDocument.body);
+                        } catch (e) { }
+                        fit();
+                    });
+                    box.appendChild(frame);
+                }
+                box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+            new MutationObserver(() => frame && dress()).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+        })();
     </script>
 </body>
 
