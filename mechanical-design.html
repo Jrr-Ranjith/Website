@@ -1783,6 +1783,88 @@
         @media(max-width:900px) { .ct-grid { grid-template-columns: 1fr; gap: 2.5rem } }
         @media(max-width:1180px) { nav { display: none } #hamburger { display: flex; flex: none } .theme-toggle { margin-left: auto } }
 
+        /* ─── HERO PICTURE ─── */
+        #hero .container { display: grid; grid-template-columns: 1fr 1.05fr; gap: 3rem; align-items: center }
+        .hero-fig { background: linear-gradient(#ffffff, #dfe5ec); border-radius: 6px; box-shadow: 0 30px 70px rgba(0, 0, 0, .45); overflow: hidden }
+        .hero-fig svg { display: block; width: 100%; height: auto }
+        .hero-fig image { mix-blend-mode: multiply }
+        .hero-fig figcaption { background: var(--gold); color: var(--deep); font-weight: 600; font-size: .9rem; padding: .6rem 1.1rem }
+        .hf path { fill: none; stroke: #0b1a33; stroke-width: 2.5 }
+        .hf circle { fill: var(--gold); stroke: #0b1a33; stroke-width: 2.5 }
+        .hf text { font: 600 21px 'Poppins', sans-serif; fill: #0b1a33 }
+        .hero-fig.visible .hf path { stroke-dasharray: 1; animation: hf-draw 1.1s ease-out .5s both }
+        .hero-fig.visible .hf circle, .hero-fig.visible .hf text { animation: hf-in .5s ease-out 1.3s both }
+        @keyframes hf-draw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+        @keyframes hf-in { from { opacity: 0 } }
+        .service-icon { color: var(--gold) }
+        .service-icon svg { width: 30px; height: 30px }
+
+        /* ─── PROJECT CARDS AND DETAILS ─── */
+        .pj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem }
+        .pj { display: flex; flex-direction: column; height: 380px; border-radius: var(--radius); overflow: hidden; text-align: left; box-shadow: var(--shadow-md); background: #e8ebee }
+        .pj:first-child { grid-column: span 2 }
+        .pj img { width: 100%; flex: 1 1 0; min-height: 0; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1) }
+        .pj-t { position: relative; padding: 1.1rem 1.4rem 1.2rem; background: #0f2a55; color: #fff; display: grid; gap: .15rem }
+        .pj-t strong { font: 600 1.15rem/1.3 'Poppins', sans-serif }
+        .pj-t span { font-size: .92rem; color: rgba(255, 255, 255, .85) }
+        .pj-t em { font-style: normal; font-weight: 600; font-size: .9rem; color: var(--gold-light); margin-top: .35rem }
+        .pj:hover img { transform: scale(1.05) }
+        .pj:hover em { text-decoration: underline; text-underline-offset: 4px }
+        .pj:focus-visible, .pd-n:focus-visible, .pd-x:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px }
+        #pj-dialog { margin: auto; width: min(980px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); border: 0; border-radius: var(--radius); background: var(--gray-50); color: var(--gray-800); box-shadow: var(--shadow-xl); overflow: auto }
+        #pj-dialog::backdrop { background: rgba(5, 12, 26, .8) }
+        #pj-dialog[open] { animation: hf-in .25s ease-out }
+        #pj-dialog article:not([hidden]) { display: grid; grid-template-columns: 1.35fr 1fr; align-items: stretch }
+        #pj-dialog article img { width: 100%; height: 100%; min-height: 340px; object-fit: cover }
+        #pj-dialog article > div { padding: 3.2rem 1.8rem 1.6rem }
+        #pj-dialog h3 { font-size: 1.45rem; margin-bottom: .6rem; color: var(--navy) }
+        #pj-dialog h4 { font-size: 1rem; margin: 1.3rem 0 .5rem; color: var(--navy) }
+        #pj-dialog li { padding: .4rem 0 .4rem 1.5rem; position: relative; font-size: .95rem }
+        #pj-dialog li::before { content: '✓'; position: absolute; left: 0; color: var(--gold); font-weight: 700 }
+        .pd-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; padding: 1rem 1.5rem; border-top: 1px solid var(--gray-200) }
+        .pd-n { color: inherit; font-weight: 600; min-height: 44px; padding: 0 .75rem }
+        .pd-x { position: absolute; right: 12px; top: 12px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; background: var(--deep); color: #fff; font-size: 1.05rem }
+
+        /* ─── HOW WE WORK ─── */
+        .steps { list-style: none; counter-reset: st; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; position: relative }
+        .steps::before { content: ''; position: absolute; top: 25px; left: 26px; right: calc(25% - 50px); height: 4px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 1.6s ease-out .3s }
+        .steps.visible::before { transform: none }
+        .steps li { counter-increment: st; position: relative }
+        .steps li::before { content: counter(st); display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--gold); color: var(--deep); font: 700 1.3rem 'Poppins', sans-serif; margin-bottom: 1.1rem; box-shadow: 0 0 0 8px var(--gray-50); position: relative }
+        .steps.visible li::before { animation: st-pop .5s cubic-bezier(.2, 1.4, .4, 1) calc(var(--i) * .4s + .2s) both }
+        @keyframes st-pop { from { transform: scale(.4); opacity: 0 } }
+        .steps h3 { font-size: 1.12rem; color: var(--navy); margin-bottom: .4rem }
+        .tools { margin-top: 4rem; background: linear-gradient(120deg, #0f2a55, var(--deep)); color: #fff; border-radius: var(--radius); padding: 2rem 2.2rem }
+        .tools h3 { font-size: 1.12rem; margin-bottom: 1.2rem }
+        .tools dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2.5rem }
+        .tools dt { font: 700 clamp(1.5rem, 2.6vw, 2.1rem)/1.2 'Poppins', sans-serif; color: var(--gold-light) }
+        .tools dt { display: flex; align-items: center; gap: .9rem }
+        .tools dt svg { width: 58px; height: 58px; flex: none; fill: none; stroke: #fff; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round }
+        .ti-a { stroke: var(--gold-light); stroke-dasharray: 5 4; animation: ct-ti 1.2s linear infinite }
+        @keyframes ct-ti { to { stroke-dashoffset: -9 } }
+        .tools .tm { font-size: .78rem; color: rgba(255, 255, 255, .62); margin-top: 1.6rem; max-width: 60rem }
+        .tools dd { margin-top: .3rem; color: rgba(255, 255, 255, .86) }
+        :root[data-theme="dark"] .tools { border: 1px solid var(--gray-200) }
+        .steps p { color: var(--gray-600); font-size: .97rem }
+        @media(max-width:980px) {
+            #hero .container { grid-template-columns: 1fr }
+            .pj-grid { grid-template-columns: 1fr 1fr }
+            .steps { grid-template-columns: 1fr 1fr }
+            .steps::before { display: none }
+        }
+        @media(max-width:640px) {
+            .pj-grid, .steps, .tools dl { grid-template-columns: 1fr }
+            .pj:first-child { grid-column: auto }
+            .pj { height: 340px }
+            .hf text { font-size: 25px }
+            .steps li { padding-left: 74px }
+            .steps li::before { position: absolute; left: 0; top: 0; width: 48px; height: 48px }
+            #pj-dialog article:not([hidden]) { grid-template-columns: 1fr }
+            #pj-dialog article img { min-height: 0; height: 230px }
+            #pj-dialog article > div { padding: 1.4rem }
+            #pd-ask { order: -1; width: 100%; justify-content: center }
+        }
+
         /* ─── DARK THEME: keep text and buttons readable ─── */
         :root[data-theme="dark"] .contact-info { background: #122040; border: 1px solid var(--gray-200) }
         :root[data-theme="dark"] .submit-btn { background: var(--gold); color: var(--deep) }
@@ -1843,7 +1925,7 @@
     <section id="hero">
         <div class="container">
             <div class="hero-content reveal">
-                <div class="hero-badge">🏭 Precision Engineering Experts</div>
+                <div class="hero-badge">Precision Engineering Experts</div>
                 <h1>Engineering <span>Solutions</span><br>Built to Last</h1>
                 <p>Professional mechanical design, 3D modeling, and industrial engineering services. From concept to
                     reality — with precision and expertise.</p>
@@ -1864,6 +1946,18 @@
                     </div>
                 </div>
             </div>
+            <figure class="hero-fig reveal">
+                <svg viewBox="150 0 830 523" role="img" aria-label="3D model of a horizontal vessel in a steel frame, with its main parts labelled">
+                    <image href="projects/project-5.png" x="0" y="0" width="1075" height="523"/>
+                    <g class="hf">
+                        <path pathLength="1" d="M584 125V25H640"/><circle cx="584" cy="125" r="5"/><text x="648" y="31">Flanged nozzles</text>
+                        <path pathLength="1" d="M290 250L215 90H200"/><circle cx="290" cy="250" r="5"/><text x="170" y="76">Access ladder</text>
+                        <path pathLength="1" d="M757 150L815 95H822"/><circle cx="757" cy="150" r="5"/><text x="790" y="82">Corner gussets</text>
+                        <path pathLength="1" d="M545 345L640 478H652"/><circle cx="545" cy="345" r="5"/><text x="660" y="485">Vessel supports</text>
+                    </g>
+                </svg>
+                <figcaption>Vessel in a structural frame, from our project work</figcaption>
+            </figure>
         </div>
         <div class="scroll-indicator" aria-hidden="true"></div>
     </section>
@@ -1879,7 +1973,7 @@
             </div>
             <div class="services-grid">
                 <div class="service-card reveal">
-                    <div class="service-icon">⚙️</div>
+                    <div class="service-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M16 3l11 6v14l-11 6L5 23V9z"/><path d="M5 9l11 6 11-6M16 15v14"/></svg></div>
                     <h3>Mechanical Design</h3>
                     <ul>
                         <li>3D Modeling &amp; Product Design</li>
@@ -1889,7 +1983,7 @@
                     </ul>
                 </div>
                 <div class="service-card reveal">
-                    <div class="service-icon">🏗️</div>
+                    <div class="service-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 28V8h14v20M19 15h8v13M3 28h26M9 13h2M13 13h2M9 18h2M13 18h2M9 23h2M13 23h2M23 20h1M23 24h1"/></svg></div>
                     <h3>Civil Engineering Support</h3>
                     <ul>
                         <li>Tender Preparation &amp; Bid Evaluation</li>
@@ -1901,7 +1995,7 @@
                     </ul>
                 </div>
                 <div class="service-card reveal">
-                    <div class="service-icon">🔧</div>
+                    <div class="service-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="6" y="3" width="20" height="26" rx="2"/><path d="M10 8h12v5H10zM11 18h1M16 18h1M21 18h1M11 23h1M16 23h1M21 23h1"/></svg></div>
                     <h3>Engineering Support</h3>
                     <ul>
                         <li><span>Design Calculations: <a class="ct-link" href="#calculator">try our coil calculator</a></span></li>
@@ -1912,7 +2006,7 @@
                     </ul>
                 </div>
                 <div class="service-card reveal">
-                    <div class="service-icon">📋</div>
+                    <div class="service-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 3h11l6 6v20H8z"/><path d="M19 3v6h6M12 15h9M12 19h9M12 23h5"/></svg></div>
                     <h3>ISO Standard Documentation</h3>
                     <ul>
                         <li>Engineering Design Documentation</li>
@@ -2010,30 +2104,77 @@
         <div class="container">
             <div class="section-head reveal">
                 <p class="section-label">Our Work</p>
-                <h2 class="section-title">Project Gallery</h2>
-                <p class="section-sub">A showcase of precision engineering projects delivered with excellence.</p>
+                <h2 class="section-title">Projects We Designed</h2>
+                <p class="section-sub">Select a project to see what the design includes.</p>
             </div>
-            <div class="projects-grid">
-                <div class="project-item reveal">
-                    <img src="projects/project-1.png" alt="Table tennis table on a wheeled frame" loading="lazy">
-                    <div class="project-overlay"><span>Table Tennis Table Design</span></div>
-                </div>
-                <div class="project-item reveal">
-                    <img src="projects/project-2.jpeg" alt="Industrial Material Handling Trolley" loading="lazy">
-                    <div class="project-overlay"><span>Material Handling Trolley</span></div>
-                </div>
-                <div class="project-item reveal">
-                    <img src="projects/project-3.jpeg" alt="Sheet Metal Enclosures with Cooling" loading="lazy">
-                    <div class="project-overlay"><span>Sheet Metal Enclosure Design</span></div>
-                </div>
-                <div class="project-item reveal">
-                    <img src="projects/project-4.jpeg" alt="Outdoor fitness rig with bars and boards" loading="lazy">
-                    <div class="project-overlay"><span>Fitness Equipment Structure</span></div>
-                </div>
-                <div class="project-item reveal">
-                    <img src="projects/project-5.png" alt="Horizontal vessel in a structural frame" loading="lazy">
-                    <div class="project-overlay"><span>Structural Frame &amp; Vessel Design</span></div>
-                </div>
+            <div class="pj-grid">
+                <button class="pj reveal" type="button" data-pj="0">
+                    <img src="projects/project-5.png" alt="" loading="lazy">
+                    <span class="pj-t"><strong>Structural Frame &amp; Vessel Design</strong><span>A horizontal vessel carried inside a steel frame.</span><em>View details</em></span>
+                </button>
+                <button class="pj reveal" type="button" data-pj="1">
+                    <img src="projects/project-2.jpeg" alt="" loading="lazy">
+                    <span class="pj-t"><strong>Material Handling Trolley</strong><span>A two-level trolley that carries removable baskets.</span><em>View details</em></span>
+                </button>
+                <button class="pj reveal" type="button" data-pj="2">
+                    <img src="projects/project-3.jpeg" alt="" loading="lazy">
+                    <span class="pj-t"><strong>Sheet Metal Enclosure Design</strong><span>A floor-standing cabinet with a sloped top panel and fan cooling.</span><em>View details</em></span>
+                </button>
+                <button class="pj reveal" type="button" data-pj="3">
+                    <img src="projects/project-1.png" alt="" loading="lazy">
+                    <span class="pj-t"><strong>Table Tennis Table Design</strong><span>A mobile table with a wide, angled base.</span><em>View details</em></span>
+                </button>
+                <button class="pj reveal" type="button" data-pj="4">
+                    <img src="projects/project-4.jpeg" alt="" loading="lazy">
+                    <span class="pj-t"><strong>Fitness Equipment Structure</strong><span>A multi-station exercise frame on a slatted platform.</span><em>View details</em></span>
+                </button>
+            </div>
+        </div>
+        <dialog id="pj-dialog" aria-label="Project details">
+            <button type="button" class="pd-x" id="pd-close" aria-label="Close">✕</button>
+            <article data-pd="0" hidden>
+                <img src="projects/project-5.png" alt="Structural Frame &amp; Vessel Design: 3D model" loading="lazy">
+                <div><h3 id="pd-t0">Structural Frame &amp; Vessel Design</h3><p>A horizontal vessel carried inside a steel frame.</p><h4>What the design includes</h4><ul><li>Dished-end vessel with two flanged nozzles on top</li><li>Box frame with uprights and corner gusset plates</li><li>Curved supports that hold the vessel along its length</li><li>Access ladder on one end of the frame</li></ul></div>
+            </article>
+            <article data-pd="1" hidden>
+                <img src="projects/project-2.jpeg" alt="Material Handling Trolley: 3D model" loading="lazy">
+                <div><h3 id="pd-t1">Material Handling Trolley</h3><p>A two-level trolley that carries removable baskets.</p><h4>What the design includes</h4><ul><li>Bolted angle frame with visible, serviceable joints</li><li>Two slotted baskets that lift out</li><li>Push handle at the top edge</li><li>Four caster wheels</li></ul></div>
+            </article>
+            <article data-pd="2" hidden>
+                <img src="projects/project-3.jpeg" alt="Sheet Metal Enclosure Design: 3D model" loading="lazy">
+                <div><h3 id="pd-t2">Sheet Metal Enclosure Design</h3><p>A floor-standing cabinet with a sloped top panel and fan cooling.</p><h4>What the design includes</h4><ul><li>Folded sheet metal body with a hinged front door</li><li>Side fans with guards for air movement</li><li>Sloped top with cut-outs and holders</li><li>Door lock opening and side slot</li></ul></div>
+            </article>
+            <article data-pd="3" hidden>
+                <img src="projects/project-1.png" alt="Table Tennis Table Design: 3D model" loading="lazy">
+                <div><h3 id="pd-t3">Table Tennis Table Design</h3><p>A mobile table with a wide, angled base.</p><h4>What the design includes</h4><ul><li>Playing top with a centre net</li><li>Trapezium-shaped support legs joined by a cross member</li><li>Four caster wheels with brakes</li></ul></div>
+            </article>
+            <article data-pd="4" hidden>
+                <img src="projects/project-4.jpeg" alt="Fitness Equipment Structure: 3D model" loading="lazy">
+                <div><h3 id="pd-t4">Fitness Equipment Structure</h3><p>A multi-station exercise frame on a slatted platform.</p><h4>What the design includes</h4><ul><li>Square-tube frame with overhead rails</li><li>Climbing ladder and a centre panel</li><li>Dip and step supports at several heights</li><li>Raised slatted deck</li></ul></div>
+            </article>
+            <div class="pd-foot"><button type="button" class="pd-n" id="pd-prev">← Previous</button><a class="btn btn-primary" id="pd-ask" target="_blank" rel="noopener" href="https://wa.me/917502185499">Ask about a similar design</a><button type="button" class="pd-n" id="pd-next">Next →</button></div>
+        </dialog>
+    </section>
+
+    <!-- HOW WE WORK -->
+    <section id="process" class="section">
+        <div class="container">
+            <div class="section-head reveal"><h2 class="section-title">From Idea to Fabrication Drawing</h2>
+                <p class="section-sub">Four steps, and you see the design before anything is made.</p></div>
+            <ol class="steps reveal">
+                <li style="--i:0"><h3>Tell us what you need</h3><p>Send a sketch, a photo, a sample or a rough idea on WhatsApp or email.</p></li>
+                <li style="--i:1"><h3>Concept and 3D model</h3><p>We build the design in 3D so you can see the shape, size and parts.</p></li>
+                <li style="--i:2"><h3>Review and changes</h3><p>You check the model. We revise it until it suits your use and your workshop.</p></li>
+                <li style="--i:3"><h3>Drawings and BOM</h3><p>You get fabrication drawings and a bill of materials, ready to make.</p></li>
+            </ol>
+            <div class="tools reveal">
+                <h3>Software we design with</h3>
+                <dl>
+                    <div><dt><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l17 9v20l-17 9-17-9V14z"/><path d="M7 14l17 9 17-9M24 23v20"/><path class="ti-a" d="M15.500 18.500v20M32.500 18.500v20M15.500 9.500l17 9M32.500 9.500l-17 9"/></svg>SOLIDWORKS</dt><dd>3D parts, assemblies and sheet metal</dd></div>
+                    <div><dt><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42h36M6 42V8"/><path d="M14 34h22V18H14z"/><path class="ti-a" d="M14 12h22M14 9v6M36 9v6M42 18v16M39 18h6M39 34h6"/><circle cx="25" cy="26" r="4"/></svg>AutoCAD</dt><dd>2D fabrication and layout drawings</dd></div>
+                    <div><dt><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 38h38"/><rect x="12" y="20" width="24" height="12"/><path class="ti-a" d="M4 14c8-7 12 5 20 0s12 5 20 0M4 8c8-7 12 5 20 0s12 5 20 0"/><path d="M18 20v12M24 20v12M30 20v12"/></svg>Ansys</dt><dd>Thermal and airflow analysis</dd></div>
+                </dl>
+                <p class="tm">SOLIDWORKS is a trademark of Dassault Syst&egrave;mes, AutoCAD of Autodesk, Inc., and Ansys of ANSYS, Inc., or their affiliates. JRR Enterprises is not affiliated with these companies.</p>
             </div>
         </div>
     </section>
@@ -2489,7 +2630,7 @@
         // ── STICKY HEADER + ACTIVE NAV ──
         const header = document.getElementById('header');
         const navLinks = document.querySelectorAll('nav a:not(.nav-cta)');
-        const sections = ['hero', 'services', 'calculator', 'about', 'projects', 'contact'];
+        const sections = ['hero', 'services', 'calculator', 'about', 'projects', 'process', 'contact'];
 
         window.addEventListener('scroll', () => {
             header.classList.toggle('scrolled', window.scrollY > 60);
@@ -2724,6 +2865,28 @@
             e.preventDefault();
             handleFormSubmit(this, 'qsubmit-btn', 'qbtn-spinner', 'qbtn-text', 'qsuccess-msg', 'q');
         });
+        // ── PROJECT DETAILS ──
+        (function () {
+            const dlg = document.getElementById('pj-dialog');
+            const items = [...dlg.querySelectorAll('article')];
+            let at = 0;
+            function show(k) {
+                at = (k + items.length) % items.length;
+                items.forEach((a, i) => a.hidden = i !== at);
+                const name = items[at].querySelector('h3').textContent;
+                document.getElementById('pd-ask').href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent('Hello JRR Enterprises, I would like a design similar to your project: ' + name);
+                dlg.scrollTop = 0;
+            }
+            function close() { dlg.close(); }
+            document.querySelectorAll('.pj').forEach(b => b.addEventListener('click', () => { show(+b.dataset.pj); dlg.showModal(); document.body.style.overflow = 'hidden'; }));
+            document.getElementById('pd-prev').addEventListener('click', () => show(at - 1));
+            document.getElementById('pd-next').addEventListener('click', () => show(at + 1));
+            document.getElementById('pd-close').addEventListener('click', close);
+            dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+            dlg.addEventListener('close', () => document.body.style.overflow = '');
+            dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+        })();
+
         // ── COIL CALCULATOR ──
         // Loads coil-calculator.html inside this page only when someone asks for it.
         (function () {
